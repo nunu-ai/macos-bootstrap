@@ -2,9 +2,9 @@
   description = "Nunu.ai infrastructure MacOS bootstrap flake";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-24.11-darwin";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
 
-    nix-darwin.url = "github:LnL7/nix-darwin/nix-darwin-24.11";
+    nix-darwin.url = "github:LnL7/nix-darwin/nix-darwin-26.11";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
   };
 
@@ -36,7 +36,7 @@
               nix.settings.experimental-features = "nix-command flakes";
               nix.settings.trusted-users = [ "nunu" ];
 
-              services.nix-daemon.enable = true;
+              services.nix.enable = true;
               security.sudo.extraConfig = ''
                 nunu ALL = (ALL) NOPASSWD: ALL
               '';

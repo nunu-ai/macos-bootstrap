@@ -20,13 +20,13 @@ fi
 hostname="$1"
 
 echo "Installing Nix (Lix)"
-curl --proto '=https' --tlsv1.2 -sSf -L https://install.lix.systems/lix | sh -s -- install --no-confirm
+curl --proto '=https' --tlsv1.3 -sSf -L https://install.lix.systems/lix | sh -s -- install --no-confirm
 . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 
 echo "Activating minimal nix configuration"
 
 NAME="$hostname" nix --extra-experimental-features 'nix-command flakes' \
-  run nix-darwin/nix-darwin-24.11#darwin-rebuild -- \
+  run nix-darwin/nix-darwin-26.11#darwin-rebuild -- \
   switch --impure --flake "github:nunu-ai/macos-bootstrap#$hostname" --refresh
 
 echo "Bootstrap complete. Make sure you follow the remaining setup steps."
